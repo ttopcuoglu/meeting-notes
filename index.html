@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🎙️ Meeting Notes</div>
+      <div class="topbar-actions">
+        <button class="btn ghost small" id="toggle-action-items">✅ Action items</button>
+        <button class="btn ghost small" id="toggle-settings">⚙ Settings</button>
+      </div>
+    </header>
+
+    <div class="recording-bar hidden" id="recording-bar">
+      <div class="recording-bar-main" id="recording-bar-main">
+        <span class="dot" id="recording-bar-dot"></span>
+        <span class="recording-bar-title" id="recording-bar-title">Meeting</span>
+        <span class="level-meter" id="level-meter"></span>
+        <span class="elapsed" id="recording-bar-elapsed">00:00</span>
+      </div>
+      <div class="recording-bar-actions">
+        <button class="btn small" id="recording-bar-pause">⏸ Pause</button>
+        <button class="btn danger small" id="recording-bar-stop">⏹ Stop</button>
+      </div>
+    </div>
+
+    <div class="settings-panel hidden" id="settings-panel">
+      <h2>Settings</h2>
+      <label>
+        Anthropic API key
+        <input type="password" id="api-key-input" placeholder="sk-ant-...">
+      </label>
+      <p class="settings-hint">
+        Stored only in this browser (localStorage) and sent directly to Anthropic's API to organize your notes — never to any other server.
+        Don't have one? Get it at <span class="link-text">console.anthropic.com</span>.
+      </p>
+      <div class="settings-actions">
+        <span class="key-status" id="key-status"></span>
+        <button class="btn primary small" id="save-key">Save key</button>
+      </div>
+    </div>
+
+    <div class="action-items-panel hidden" id="action-items-panel">
+      <h2>Action items across all meetings</h2>
+      <ul class="action-items-list" id="action-items-list"></ul>
+      <p class="hint" id="action-items-empty">No open action items yet — they'll appear here once you generate notes for a meeting.</p>
+    </div>
+
+    <div class="unsupported-banner hidden" id="unsupported-banner">
+      Live transcription needs Chrome (Web Speech API). Please open this app in Chrome to record meetings.
+    </div>
+
+    <main class="layout">
+      <section class="recorder-card">
+        <div id="recorder-idle" class="recorder-state">
+          <label class="title-label">
+            Meeting title
+            <input type="text" id="meeting-title" placeholder="Meeting title">
+          </label>
+          <button class="btn primary big" id="start-btn">🔴 Start listening</button>
+          <p class="hint">Click Start, allow microphone access, and just run your meeting. Click Stop when it's done to review the transcript and generate organized notes.</p>
+        </div>
+
+        <div id="recorder-active" class="recorder-state hidden">
+          <p class="hint live-hint">Recording live — use the bar above to pause or stop.</p>
+          <div class="live-transcript" id="live-transcript"></div>
+        </div>
+
+        <div id="recorder-review" class="recorder-state hidden">
+          <label class="title-label">
+            Meeting title
+            <input type="text" id="review-title-input">
+          </label>
+          <p class="hint">Speech recognition isn't perfect — fix anything that looks wrong before generating notes.</p>
+          <textarea id="review-transcript" class="review-transcript" spellcheck="false"></textarea>
+          <div class="review-actions">
+            <button class="btn" id="review-discard-btn">Discard</button>
+            <button class="btn primary" id="review-generate-btn">✨ Generate notes</button>
+          </div>
+        </div>
+
+        <div id="recorder-generating" class="recorder-state hidden">
+          <div class="spinner"></div>
+          <p id="generating-label">Organizing your notes with Claude…</p>
+        </div>
+
+        <div id="recorder-error" class="recorder-state hidden">
+          <p class="error-text" id="error-text"></p>
+          <div class="error-actions">
+            <button class="btn" id="error-settings-btn">Open settings</button>
+            <button class="btn primary" id="error-retry-btn">Try again</button>
+          </div>
+        </div>
+
+        <div id="notes-view" class="recorder-state hidden">
+          <div class="notes-header">
+            <input type="text" id="notes-title" class="notes-title-input">
+            <div class="notes-actions">
+              <button class="btn small" id="copy-notes">Copy</button>
+              <button class="btn small" id="download-notes">Download .md</button>
+              <button class="btn small" id="new-meeting-btn">＋ New meeting</button>
+            </div>
+          </div>
+          <div class="notes-body" id="notes-body"></div>
+          <div class="regenerate-row">
+            <input type="text" id="regenerate-input" placeholder="Optional: tell Claude how to adjust these notes…">
+            <button class="btn small" id="regenerate-btn">↻ Regenerate</button>
+          </div>
+          <details class="transcript-details">
+            <summary>Raw transcript</summary>
+            <div class="raw-transcript" id="raw-transcript"></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <h2>Past meetings</h2>
+        <input type="text" id="history-search" class="history-search" placeholder="Search meetings…">
+        <ul class="history-list" id="history-list"></ul>
+        <p class="hint" id="history-empty">Your meetings will show up here.</p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

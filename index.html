@@ -29,21 +29,27 @@
       </div>
     </div>
 
-    <div class="settings-panel hidden" id="settings-panel">
+    <form class="settings-panel hidden" id="settings-panel" autocomplete="on">
       <h2>Settings</h2>
+      <input type="text" id="access-pin-username" name="username" value="meeting-notes" autocomplete="username" class="visually-hidden" tabindex="-1" aria-hidden="true">
       <label>
-        Anthropic API key
-        <input type="password" id="api-key-input" placeholder="sk-ant-...">
+        Access PIN
+        <input type="password" id="access-pin-input" name="password" placeholder="Enter the shared access PIN" autocomplete="current-password">
       </label>
       <p class="settings-hint">
-        Stored only in this browser (localStorage) and sent directly to Anthropic's API to organize your notes — never to any other server.
-        Don't have one? Get it at <span class="link-text">console.anthropic.com</span>.
+        Notes are organized by a private server, not your browser — this PIN just proves you're allowed to use it. Stored only in this browser.
+        If your browser offers to save this as a password, accepting lets it sync across your devices automatically.
+        Don't have a PIN? Ask whoever set up this app.
       </p>
       <div class="settings-actions">
-        <span class="key-status" id="key-status"></span>
-        <button class="btn primary small" id="save-key">Save key</button>
+        <span class="key-status" id="pin-status"></span>
+        <button class="btn primary small" type="submit" id="save-pin">Save PIN</button>
       </div>
-    </div>
+      <div class="cross-device-row hidden" id="cross-device-row">
+        <button class="btn small" type="button" id="copy-cross-device-link">🔗 Copy cross-device link</button>
+        <p class="settings-hint">Opening this link on another device saves the PIN there too. Keep it private — anyone with the link can use it.</p>
+      </div>
+    </form>
 
     <div class="action-items-panel hidden" id="action-items-panel">
       <h2>Action items across all meetings</h2>

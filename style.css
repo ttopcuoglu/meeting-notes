@@ -233,6 +233,28 @@ html, body {
   color: var(--good);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cross-device-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cross-device-row .settings-hint {
+  margin-top: 8px;
+}
+
 .action-items-list {
   list-style: none;
   margin: 0;

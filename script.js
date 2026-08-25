@@ -1,4 +1,4 @@
-const BACKEND_URL = "https://meeting-notes-jn3v.onrender.com";
+const BACKEND_URL = ""; // same origin now — the backend also serves this frontend
 
 const ACCESS_PIN_STORAGE = "meeting-notes-access-pin";
 const HISTORY_STORAGE = "meeting-notes-history-v1";

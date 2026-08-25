@@ -1,6 +1,11 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import Anthropic from "@anthropic-ai/sdk";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const staticDir = path.join(__dirname, "..");
 
 const MODEL = "claude-opus-5";
 
@@ -35,6 +40,7 @@ const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const app = express();
 app.use(cors({ origin: process.env.ALLOWED_ORIGIN || "*" }));
 app.use(express.json({ limit: "2mb" }));
+app.use(express.static(staticDir));
 
 function checkPin(req, res, next) {
   const pin = req.header("x-access-pin");
@@ -43,10 +49,6 @@ function checkPin(req, res, next) {
   }
   next();
 }
-
-app.get("/", (req, res) => {
-  res.type("text/plain").send("meeting-notes-server is running. POST to /api/organize-notes with an x-access-pin header.");
-});
 
 app.get("/health", (req, res) => {
   res.json({ ok: true });

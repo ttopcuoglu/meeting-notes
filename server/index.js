@@ -44,6 +44,10 @@ function checkPin(req, res, next) {
   next();
 }
 
+app.get("/", (req, res) => {
+  res.type("text/plain").send("meeting-notes-server is running. POST to /api/organize-notes with an x-access-pin header.");
+});
+
 app.get("/health", (req, res) => {
   res.json({ ok: true });
 });

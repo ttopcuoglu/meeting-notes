@@ -1,4 +1,4 @@
-const BACKEND_URL = "https://meeting-notes-server.onrender.com"; // TODO: update once deployed to Render
+const BACKEND_URL = "https://meeting-notes-jn3v.onrender.com";
 
 const ACCESS_PIN_STORAGE = "meeting-notes-access-pin";
 const HISTORY_STORAGE = "meeting-notes-history-v1";
